@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Career OS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --canvas: #080808;
+    --surface: #111111;
+    --elevated: #171717;
+    --hover: #202020;
+    --border: rgba(255,255,255,0.06);
+    --divider: rgba(255,255,255,0.04);
+    
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8B8B8;
+    --text-muted: #7D7D7D;
+    
+    --accent: #3B82F6;
+  }
+  
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .surface { background-color: var(--surface); border: 1px solid var(--border); }
+  .surface-elevated { background-color: var(--elevated); border: 1px solid var(--border); }
+  
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 500; transition: background-color 150ms ease; cursor: pointer; border: 1px solid transparent; }
+  .btn-primary { background-color: #FFFFFF; color: #000000; }
+  .btn-primary:hover { background-color: #F0F0F0; }
+  
+  .btn-secondary { background-color: var(--surface); border-color: var(--border); color: var(--text-secondary); }
+  .btn-secondary:hover { background-color: var(--hover); color: var(--text-primary); }
+  
+  .btn-danger { background-color: transparent; border-color: rgba(220, 38, 38, 0.2); color: #EF4444; }
+  .btn-danger:hover { background-color: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.3); }
+
+  /* Forms */
+  .select-minimal { background-color: var(--surface); border: 1px solid var(--border); color: var(--text-primary); font-size: 13px; border-radius: 6px; padding: 6px 12px; outline: none; transition: border-color 150ms; }
+  .select-minimal:focus { border-color: var(--text-muted); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-thumb { background: #333333; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* Nav active state */
+  .nav-active { background-color: var(--hover); color: var(--text-primary) !important; }
+  .nav-active::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background-color: var(--text-primary); border-radius: 0 2px 2px 0; }
+  .nav-active i { color: var(--text-secondary) !important; }
+
+  /* Utilities */
+  .hidden { display: none !important; }
+  .rotate-90 { transform: rotate(90deg); }
+
+  /* Chat window */
+  .chat-window { max-height: 500px; height: 80vh; width: 380px; transition: all 150ms ease; transform-origin: bottom right; }
+  .chat-window.hidden-chat { opacity: 0; transform: scale(0.95) translateY(10px); pointer-events: none; }
+</style>
+</head>
+<body class="flex h-screen overflow-hidden text-[13px]">
+
+  <!-- SIDEBAR -->
+  <aside class="w-[240px] bg-[#080808] border-r border-white/[0.06] flex flex-col py-4 shrink-0 z-20">
+    <div class="px-5 mb-8 flex items-center gap-3">
+      <div class="w-5 h-5 rounded-[4px] bg-white flex items-center justify-center">
+        <div class="w-2 h-2 bg-black rounded-sm"></div>
+      </div>
+      <span class="font-medium text-[14px] text-white">Career OS</span>
+    </div>
+    
+    <div class="px-2 mb-6">
+      <div class="px-3 text-[11px] font-semibold text-[#7D7D7D] tracking-wider uppercase mb-2">Workspace</div>
+      <button onclick="switchView('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 relative group">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Dashboard
+      </button>
+      <button onclick="switchView('jobs', 'ready')" id="nav-jobs" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 relative group">
+        <i data-lucide="briefcase" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Jobs
+        <span id="badge-ready" class="ml-auto text-[11px] bg-[#202020] px-1.5 rounded text-[#7D7D7D] hidden">0</span>
+      </button>
+      <button onclick="switchView('jobs', 'applied')" id="nav-applications" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 relative group">
+        <i data-lucide="inbox" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Applications
+      </button>
+      <button onclick="switchView('jobs', 'followups')" id="nav-followups" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 relative group">
+        <i data-lucide="bell" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Follow-ups
+        <div id="badge-followups" class="ml-auto w-1.5 h-1.5 bg-blue-500 rounded-full hidden"></div>
+      </button>
+      <button onclick="switchView('jobs', 'referral')" id="nav-referrals" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 relative group">
+        <i data-lucide="users" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Referrals
+      </button>
+      <button onclick="switchView('jobs', 'general')" id="nav-all" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 relative group">
+        <i data-lucide="globe" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        All Roles
+      </button>
+    </div>
+
+    <div class="px-2 mb-6">
+      <div class="px-3 text-[11px] font-semibold text-[#7D7D7D] tracking-wider uppercase mb-2">Tools</div>
+      <button class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 group">
+        <i data-lucide="file-edit" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Resume Tailor
+      </button>
+      <button onclick="toggleChat()" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors mb-0.5 group">
+        <i data-lucide="bot" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        CareerGPT
+      </button>
+    </div>
+    
+    <div class="mt-auto px-2">
+      <div class="px-3 text-[11px] font-semibold text-[#7D7D7D] tracking-wider uppercase mb-2">Settings</div>
+      <button class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-[13px] font-medium text-[#B8B8B8] hover:text-white hover:bg-[#111111] transition-colors group">
+        <i data-lucide="settings" class="w-4 h-4 text-[#7D7D7D] group-hover:text-[#B8B8B8] transition-colors"></i>
+        Settings
+      </button>
+      <div class="px-3 py-2 mt-1 flex items-center gap-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+        <span class="text-[11px] text-[#7D7D7D]">All systems operational</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <div class="flex-1 flex flex-col min-w-0 bg-[#080808]">
+    <!-- TOP BAR -->
+    <header class="h-[48px] border-b border-white/[0.04] flex items-center justify-between px-6 shrink-0 bg-[#080808] z-10">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 px-3 py-1.5 bg-[#111111] border border-white/[0.06] rounded-md text-[#7D7D7D] w-[320px]">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span class="text-[12px]">Search roles, companies...</span>
+          <span class="ml-auto text-[10px] border border-white/[0.06] px-1.5 py-0.5 rounded text-[#7D7D7D]">⌘K</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4 shrink-0">
+        <!-- Live Progress Indicator -->
+        <div id="top-progress" class="hidden flex items-center gap-3 px-3 py-1 rounded-md bg-[#111111] border border-white/[0.06]">
+          <i data-lucide="loader-2" class="w-3.5 h-3.5 text-[#B8B8B8] animate-spin"></i>
+          <span id="top-progress-text" class="text-[12px] font-medium text-[#B8B8B8]">Scraping... 0%</span>
+          <div class="w-[64px] h-[4px] bg-[#202020] rounded-full overflow-hidden">
+            <div id="top-progress-bar" class="h-full bg-blue-500 transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <button class="text-[#7D7D7D] hover:text-[#B8B8B8] transition-colors"><i data-lucide="bell" class="w-4 h-4"></i></button>
+        <div class="w-6 h-6 rounded-full bg-[#171717] border border-white/[0.06] flex items-center justify-center text-[11px] font-medium text-white">AS</div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-1 overflow-y-auto scrollbar">
+      
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard" class="max-w-[1024px] mx-auto p-8 hidden">
+        <div class="mb-10">
+          <h1 class="text-[36px] font-semibold text-white tracking-[-0.02em] mb-1">Overview</h1>
+          <p class="text-[15px] text-[#B8B8B8]">Here is what needs your attention today.</p>
+        </div>
+        
+        <div class="grid grid-cols-12 gap-8">
+          <!-- Left Column (8 cols) -->
+          <div class="col-span-8 flex flex-col gap-8">
+            <section>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-[18px] font-medium text-white flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-amber-500"></i> Today's Referral Targets</h2>
+                <button onclick="switchView('jobs', 'referral')" class="text-[13px] text-[#7D7D7D] hover:text-white transition-colors flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+              </div>
+              <div class="surface rounded-lg p-5">
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+                      <span class="text-[16px] font-semibold text-blue-400" id="ref-avail">0</span>
+                    </div>
+                    <span class="text-[13px] text-[#B8B8B8]">referral jobs available</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                      <span class="text-[16px] font-semibold text-amber-500" id="ref-tailor">0</span>
+                    </div>
+                    <span class="text-[13px] text-[#B8B8B8]">require resume tailoring</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+                      <span class="text-[16px] font-semibold text-purple-400" id="ref-reqs">0</span>
+                    </div>
+                    <span class="text-[13px] text-[#B8B8B8]">need referral requests</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                      <span class="text-[16px] font-semibold text-emerald-400" id="ref-applied">0</span>
+                    </div>
+                    <span class="text-[13px] text-[#B8B8B8]">already applied</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-[18px] font-medium text-white">Top Opportunities</h2>
+                <button onclick="switchView('jobs', 'ready')" class="text-[13px] text-[#7D7D7D] hover:text-white transition-colors flex items-center gap-1">View all <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+              </div>
+              <div id="home-top-jobs" class="flex flex-col gap-2">
+                <!-- Injected job cards here -->
+                <p class="text-[13px] text-[#7D7D7D] py-10">Loading your mission...</p>
+              </div>
+            </section>
+          </div>
+          
+          <!-- Right Column (4 cols) -->
+          <div class="col-span-4 flex flex-col gap-8">
+            <section>
+              <h2 class="text-[18px] font-medium text-white mb-4">Today's Mission</h2>
+              <div class="surface rounded-lg p-5 flex flex-col gap-4">
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <div class="mt-0.5 w-4 h-4 rounded-[4px] border border-white/[0.1] bg-[#080808] flex items-center justify-center group-hover:border-white/[0.3] transition-colors"></div>
+                  <div>
+                    <p class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Apply to high match jobs</p>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <div class="mt-0.5 w-4 h-4 rounded-[4px] border border-white/[0.1] bg-[#080808] flex items-center justify-center group-hover:border-white/[0.3] transition-colors"></div>
+                  <div>
+                    <p class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Tailor resume for top pick</p>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <div class="mt-0.5 w-4 h-4 rounded-[4px] border border-white/[0.1] bg-[#080808] flex items-center justify-center group-hover:border-white/[0.3] transition-colors"></div>
+                  <div>
+                    <p class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Request 2 referrals</p>
+                  </div>
+                </label>
+                <div class="pt-4 border-t border-white/[0.04] mt-1 flex items-center gap-2 text-[12px] text-[#7D7D7D]">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> Estimated Time: <span id="mb-time-agenda">45 mins</span>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="text-[18px] font-medium text-white mb-4">Pipeline</h2>
+              <div class="surface rounded-lg p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between cursor-pointer group" onclick="switchView('jobs', 'ready')">
+                  <span class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Ready to apply</span>
+                  <span class="text-[13px] font-medium text-white" id="stat-ready">0</span>
+                </div>
+                <div class="flex items-center justify-between cursor-pointer group" onclick="switchView('jobs', 'applied')">
+                  <span class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Applied</span>
+                  <span class="text-[13px] font-medium text-white" id="stat-applied">0</span>
+                </div>
+                <div class="flex items-center justify-between cursor-pointer group" onclick="switchView('jobs', 'followups')">
+                  <span class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Active / Follow-ups</span>
+                  <span class="text-[13px] font-medium text-white" id="stat-active">0</span>
+                </div>
+                <div class="pt-3 border-t border-white/[0.04] mt-1 flex items-center justify-between">
+                  <span class="text-[12px] text-[#7D7D7D]">Jobs Scanned</span>
+                  <span class="text-[12px] text-[#7D7D7D]" id="mb-scanned">0</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOBS VIEW -->
+      <div id="view-jobs" class="max-w-[1024px] mx-auto p-8 hidden">
+        <div class="flex items-center justify-between mb-8">
+          <h1 class="text-[36px] font-semibold text-white tracking-[-0.02em]" id="jobs-title">Jobs</h1>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleFilters()" class="btn btn-secondary"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filter</button>
+            <button onclick="triggerScrape()" id="btn-scrape" class="btn btn-secondary"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Scrape</button>
+            <button onclick="triggerScore()" id="btn-score" class="btn btn-secondary"><i data-lucide="target" class="w-3.5 h-3.5"></i> Score</button>
+          </div>
+        </div>
+        
+        <!-- Filter Panel -->
+        <div id="filter-panel" class="hidden surface rounded-lg p-5 mb-8">
+          <div class="grid grid-cols-4 gap-6 mb-4">
+            <div>
+              <p class="text-[#7D7D7D] text-[11px] font-medium uppercase tracking-wider mb-2">Experience</p>
+              <select id="f-exp" class="w-full select-minimal" onchange="applyFilters()">
+                <option value="fresher">Fresher (0 yrs)</option>
+                <option value="entry">Entry (0-1 yr)</option>
+                <option value="junior">Junior (1-2 yrs)</option>
+                <option value="">All</option>
+              </select>
+            </div>
+            <div>
+              <p class="text-[#7D7D7D] text-[11px] font-medium uppercase tracking-wider mb-2">Min Opp Score</p>
+              <select id="f-score" class="w-full select-minimal" onchange="applyFilters()">
+                <option value="0">Any</option>
+                <option value="50">50+</option>
+                <option value="70">70+</option>
+                <option value="85">85+</option>
+              </select>
+            </div>
+            <div>
+              <p class="text-[#7D7D7D] text-[11px] font-medium uppercase tracking-wider mb-2">Max Ghost Score</p>
+              <select id="f-ghost" class="w-full select-minimal" onchange="applyFilters()">
+                <option value="">Any</option>
+                <option value="20">Real (≤20)</option>
+                <option value="40">Probable (≤40)</option>
+                <option value="60" selected>Caution (≤60)</option>
+              </select>
+            </div>
+            <div>
+              <p class="text-[#7D7D7D] text-[11px] font-medium uppercase tracking-wider mb-2">Sort By</p>
+              <select id="f-sort" class="w-full select-minimal" onchange="applyFilters()">
+                <option value="score" selected>Opportunity Score</option>
+                <option value="latest">Latest First</option>
+                <option value="best_match">Best Match</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 pt-4 border-t border-white/[0.04]">
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input type="checkbox" id="f-interview-chance" checked onchange="applyFilters()" class="hidden">
+              <div class="w-4 h-4 rounded-[4px] border border-white/[0.1] bg-[#080808] flex items-center justify-center group-hover:border-white/[0.3] transition-colors relative">
+                <i data-lucide="check" class="w-3 h-3 text-blue-500 hidden" id="chk-interview"></i>
+              </div>
+              <span class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Prioritize High Interview Chance</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input type="checkbox" id="f-remote" onchange="applyFilters()" class="hidden">
+              <div class="w-4 h-4 rounded-[4px] border border-white/[0.1] bg-[#080808] flex items-center justify-center group-hover:border-white/[0.3] transition-colors relative">
+                <i data-lucide="check" class="w-3 h-3 text-blue-500 hidden" id="chk-remote"></i>
+              </div>
+              <span class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Remote Only</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer group">
+              <input type="checkbox" id="f-nodesc" checked onchange="applyFilters()" class="hidden">
+              <div class="w-4 h-4 rounded-[4px] border border-white/[0.1] bg-[#080808] flex items-center justify-center group-hover:border-white/[0.3] transition-colors relative">
+                <i data-lucide="check" class="w-3 h-3 text-blue-500 hidden" id="chk-nodesc"></i>
+              </div>
+              <span class="text-[13px] text-[#B8B8B8] group-hover:text-white transition-colors">Hide Empty Desc</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="jobs-container">
+          <div class="flex items-center justify-between mb-4 border-b border-white/[0.04] pb-2">
+             <span class="text-[12px] font-medium text-[#7D7D7D] uppercase tracking-wider"><span id="job-count">0</span> Jobs</span>
+          </div>
+          <div id="jobs-grid" class="flex flex-col gap-2">
+            <!-- Job cards go here -->
+          </div>
+          
+          <div id="empty" class="hidden text-center py-20">
+            <i data-lucide="inbox" class="w-8 h-8 text-[#333] mx-auto mb-4"></i>
+            <p class="text-[15px] font-medium text-[#B8B8B8]">No jobs found</p>
+            <p class="text-[13px] text-[#7D7D7D] mt-1">Try adjusting your filters.</p>
+          </div>
+        </div>
+      </div>
+      
+    </main>
+  </div>
+
+  <!-- CAREER GPT CHAT -->
+  <div id="career-gpt" class="chat-window hidden-chat fixed bottom-6 right-6 surface-elevated z-50 flex flex-col rounded-lg shadow-2xl">
+    <div class="px-4 py-3 border-b border-white/[0.04] flex items-center justify-between bg-[#171717] rounded-t-lg">
+      <div class="flex items-center gap-2">
+        <i data-lucide="bot" class="w-4 h-4 text-[#B8B8B8]"></i>
+        <h3 class="font-medium text-[13px] text-white">CareerGPT</h3>
+      </div>
+      <button onclick="toggleChat()" class="text-[#7D7D7D] hover:text-[#B8B8B8] transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    
+    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto scrollbar space-y-4">
+      <div class="flex gap-3">
+        <div class="w-6 h-6 rounded bg-[#202020] border border-white/[0.06] flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-3.5 h-3.5 text-white"></i></div>
+        <div class="text-[13px] text-[#B8B8B8] leading-relaxed mt-0.5">
+          Hi Aryan. I'm your Career Coach. What do you want to tackle today?
+        </div>
+      </div>
+    </div>
+    
+    <div class="p-3 border-t border-white/[0.04] bg-[#111111] rounded-b-lg">
+      <form onsubmit="sendChatMessage(event)" class="flex items-center gap-2 relative">
+        <input type="text" id="chat-input" placeholder="Ask CareerGPT..." class="flex-1 bg-[#080808] border border-white/[0.06] rounded-md px-3 py-2 text-[13px] text-white outline-none focus:border-[#444] transition pr-9">
+        <button type="submit" class="absolute right-2 top-1.5 w-6 h-6 rounded flex items-center justify-center text-[#7D7D7D] hover:text-white transition-colors"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+      </form>
+    </div>
+  </div>
+
+<script>
+lucide.createIcons();
+
+let currentView = 'dashboard';
+let currentTab = 'general';
+
+function syncCheckboxes() {
+  document.getElementById('chk-interview').classList.toggle('hidden', !document.getElementById('f-interview-chance').checked);
+  document.getElementById('chk-remote').classList.toggle('hidden', !document.getElementById('f-remote').checked);
+  document.getElementById('chk-nodesc').classList.toggle('hidden', !document.getElementById('f-nodesc').checked);
+}
+document.addEventListener('change', syncCheckboxes);
+
+function switchView(view, tab = 'general') {
+  currentView = view;
+  currentTab = tab;
+  
+  // Update sidebar active states
+  ['dashboard', 'jobs', 'applications', 'referrals', 'followups', 'all'].forEach(v => {
+    const el = document.getElementById('nav-' + v);
+    if(el) {
+      el.classList.remove('nav-active');
+      el.classList.replace('text-white', 'text-[#B8B8B8]');
+      const icon = el.querySelector('i');
+      if(icon) icon.classList.replace('text-[#B8B8B8]', 'text-[#7D7D7D]');
+    }
+  });
+
+  let activeId = 'nav-dashboard';
+  if (view === 'jobs') {
+    if (tab === 'ready') activeId = 'nav-jobs';
+    else if (tab === 'applied') activeId = 'nav-applications';
+    else if (tab === 'referral') activeId = 'nav-referrals';
+    else if (tab === 'followups') activeId = 'nav-followups';
+    else activeId = 'nav-all';
+  }
+  
+  const activeEl = document.getElementById(activeId);
+  if(activeEl) {
+    activeEl.classList.add('nav-active');
+    activeEl.classList.replace('text-[#B8B8B8]', 'text-white');
+    const icon = activeEl.querySelector('i');
+    if(icon) icon.classList.replace('text-[#7D7D7D]', 'text-[#B8B8B8]');
+  }
+  
+  document.getElementById('view-dashboard').classList.add('hidden');
+  document.getElementById('view-jobs').classList.add('hidden');
+  
+  if (view === 'dashboard') {
+    document.getElementById('view-dashboard').classList.remove('hidden');
+    loadDashboardData();
+  } else {
+    document.getElementById('view-jobs').classList.remove('hidden');
+    const titles = {
+      'ready': 'Ready to Apply',
+      'applied': 'Applications',
+      'referral': 'Referrals',
+      'followups': 'Follow-ups',
+      'general': 'All Roles'
+    };
+    document.getElementById('jobs-title').textContent = titles[tab] || 'Jobs';
+    applyFilters();
+  }
+}
+
+function toggleFilters() { 
+  document.getElementById('filter-panel').classList.toggle('hidden'); 
+}
+
+function getFilters() {
+  return {
+    min_score: document.getElementById('f-score').value,
+    sort_by:   document.getElementById('f-sort').value,
+    is_remote: document.getElementById('f-remote').checked,
+    max_ghost: document.getElementById('f-ghost').value,
+    exp_level: document.getElementById('f-exp').value,
+    nodesc:    document.getElementById('f-nodesc').checked,
+    interview_chance: document.getElementById('f-interview-chance').checked,
+  };
+}
+
+function extractSkills(desc) {
+  if (!desc) return [];
+  const d = desc.toLowerCase();
+  const found = [];
+  if (d.includes('python')) found.push('Python');
+  if (d.includes('rag')) found.push('RAG');
+  if (d.includes('langchain')) found.push('LangChain');
+  if (d.includes('genai') || d.includes('generative ai')) found.push('GenAI');
+  if (d.includes('fastapi')) found.push('FastAPI');
+  return found;
+}
+
+function daysBadgeText(days) {
+  if (days == null) return '';
+  return days === 0 ? 'Today' : `${days}d ago`;
+}
+
+function toggleWhy(id) {
+  const content = document.getElementById('why-' + id);
+  const icon = document.getElementById('why-icon-' + id);
+  if (content.classList.contains('hidden')) {
+    content.classList.remove('hidden');
+    icon.classList.add('rotate-90');
+  } else {
+    content.classList.add('hidden');
+    icon.classList.remove('rotate-90');
+  }
+}
+
+async function applyFilters() {
+  syncCheckboxes();
+  const f = getFilters();
+  const container = document.getElementById('jobs-grid');
+  container.innerHTML = Array(6).fill(`<div class="bg-[#080808] border border-white/[0.04] rounded-lg h-[92px] animate-pulse"></div>`).join('');
+  document.getElementById('empty').classList.add('hidden');
+
+  if (currentTab === 'followups') {
+    try {
+      const data = await fetch('/api/followups').then(r=>r.json());
+      document.getElementById('job-count').textContent = data.jobs.length;
+      if (!data.jobs.length) { document.getElementById('empty').classList.remove('hidden'); container.innerHTML=''; return; }
+      container.innerHTML = data.jobs.map(jobCard).join('');
+      lucide.createIcons();
+    } catch(e) {}
+    return;
+  }
+
+  const q = new URLSearchParams({ tab: currentTab, sort_by: f.sort_by, limit: 20, lite: 'true' });
+  if (f.min_score > 0) q.append('min_score', f.min_score);
+  if (f.is_remote)     q.append('is_remote', 'true');
+  if (f.max_ghost)     q.append('max_ghost_score', f.max_ghost);
+  if (f.nodesc)        q.append('hide_no_desc', 'true');
+  if (f.exp_level)     q.append('exp_level', f.exp_level);
+  if (f.interview_chance) q.append('interview_chance', 'true');
+
+  try {
+    const data = await fetch('/api/jobs?' + q.toString()).then(r=>r.json());
+    document.getElementById('job-count').textContent = data.jobs.length;
+    if (!data.jobs.length) { document.getElementById('empty').classList.remove('hidden'); container.innerHTML=''; return; }
+    container.innerHTML = data.jobs.map(jobCard).join('');
+    lucide.createIcons();
+    updateBadges();
+  } catch(e) {
+    container.innerHTML = '<p class="text-[#EF4444] text-[13px] text-center py-10">Failed to load jobs. Is the server running?</p>';
+  }
+}
+
+function jobCard(j) {
+  const oppScore = j.opportunity_score != null ? j.opportunity_score : j.score;
+  const score = oppScore != null ? Math.round(oppScore) : null;
+  const ua = j.user_action;
+  
+  let opacityCls = '';
+  if (ua === 'applied') opacityCls = 'opacity-60';
+  if (ua === 'rejected') opacityCls = 'opacity-40 grayscale';
+
+  let actionButtons = `
+    ${j.is_referral ? `<button onclick="openApplicationEngine('${j.job_id}', '${j.company}', '${j.title}')" class="btn btn-secondary px-3 py-1 text-[12px] text-amber-500 border-amber-500/20 hover:bg-amber-500/10"><i data-lucide="zap" class="w-3 h-3 mr-1"></i> Process Application</button>` : ''}
+    <button onclick="jobAction('${j.job_id}', 'applied')" class="btn btn-primary px-3 py-1 text-[12px]">Apply</button>
+    <button onclick="jobAction('${j.job_id}', 'saved')" class="btn btn-secondary px-2 py-1"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
+    <button onclick="jobAction('${j.job_id}', 'skip')" class="btn btn-secondary px-2 py-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+  `;
+
+  if (['applied', 'oa', 'interview', 'hr_round', 'final_round'].includes(ua)) {
+    actionButtons = `
+      <span class="text-[11px] text-[#B8B8B8] uppercase mr-3 tracking-widest font-medium">${ua.replace('_', ' ')}</span>
+      <button onclick="jobAction('${j.job_id}', 'interview')" class="btn btn-secondary px-3 py-1 text-[12px]">Advance</button>
+      <button onclick="jobAction('${j.job_id}', 'rejected')" class="btn btn-danger px-3 py-1 text-[12px]">Reject</button>
+    `;
+  }
+
+  const skills = extractSkills(j.description);
+  const skillsHtml = skills.map(s => `<span class="px-1.5 py-[1px] rounded-[4px] bg-[#171717] border border-white/[0.04] text-[#B8B8B8] text-[11px] font-medium uppercase tracking-wide">${s}</span>`).join('');
+
+  return `
+    <div id="card-${j.job_id}" class="group flex flex-col bg-[#080808] hover:bg-[#111111] border border-transparent hover:border-white/[0.06] rounded-lg p-3 transition-colors duration-150 relative ${opacityCls}">
+      <div class="flex items-start justify-between mb-1">
+        <div class="flex items-center gap-3">
+          <div class="w-7 h-7 rounded-[4px] bg-[#171717] border border-white/[0.04] flex items-center justify-center shrink-0">
+             <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#7D7D7D]"></i>
+          </div>
+          <div>
+            <h4 class="text-[14px] font-medium text-white leading-none mb-1.5">${j.title}</h4>
+            <div class="flex items-center gap-2 text-[12px] text-[#7D7D7D]">
+              <span class="text-[#B8B8B8]">${j.company}</span>
+              <span class="text-white/[0.1]">•</span>
+              <span>${j.location || 'Remote'}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex flex-col items-end gap-1">
+          ${score != null ? `<div class="flex items-center gap-1.5 px-1.5 py-[1px] rounded-[4px] bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[11px] font-semibold"><i data-lucide="zap" class="w-3 h-3"></i> ${score}</div>` : ''}
+          <span class="text-[11px] text-[#7D7D7D]">${daysBadgeText(j.posted_days_ago)}</span>
+        </div>
+      </div>
+      
+      <div class="flex flex-wrap items-center gap-1.5 ml-10 mb-1">
+        ${skillsHtml || `<span class="px-1.5 py-[1px] rounded-[4px] bg-[#171717] border border-white/[0.04] text-[#7D7D7D] text-[11px] font-medium tracking-wide">GENERAL</span>`}
+        ${j.is_referral ? '<span class="px-1.5 py-[1px] rounded-[4px] bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[11px] font-medium uppercase tracking-wide">Referral</span>' : ''}
+      </div>
+      
+      <div class="flex items-center justify-between ml-10 mt-1">
+        <div class="flex items-center gap-3">
+          ${j.score_reason ? `<button onclick="toggleWhy('${j.job_id}')" class="text-[12px] text-[#7D7D7D] hover:text-[#B8B8B8] flex items-center gap-1 transition-colors"><i data-lucide="chevron-right" id="why-icon-${j.job_id}" class="w-3 h-3 transition-transform"></i> Why</button>` : ''}
+          <a href="${j.job_url}" target="_blank" class="text-[12px] text-[#7D7D7D] hover:text-[#B8B8B8] flex items-center gap-1 transition-colors"><i data-lucide="external-link" class="w-3 h-3"></i> JD</a>
+        </div>
+        
+        <div class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+          ${actionButtons}
+        </div>
+      </div>
+      
+      ${j.score_reason ? `
+      <div id="why-${j.job_id}" class="hidden mt-3 ml-10 pt-3 border-t border-white/[0.04] text-[13px] text-[#B8B8B8] leading-relaxed">
+        ${j.score_reason}
+      </div>` : ''}
+    </div>
+  `;
+}
+
+async function loadDashboardData() {
+  const container = document.getElementById('home-top-jobs');
+  container.innerHTML = Array(3).fill(`<div class="bg-[#080808] border border-white/[0.04] rounded-lg h-[92px] animate-pulse"></div>`).join('');
+  
+  try {
+    const data = await fetch('/api/jobs?tab=ready&sort_by=score&limit=5&lite=true').then(r=>r.json());
+    if (!data.jobs || data.jobs.length === 0) {
+      container.innerHTML = '<div class="text-[13px] text-[#7D7D7D] py-4">No top matches right now.</div>';
+    } else {
+      container.innerHTML = data.jobs.map(j => {
+        // use same job card, but we append dashboard specific actions
+        return jobCard(j);
+      }).join('');
+      lucide.createIcons();
+    }
+  } catch(e) {}
+  
+  updateBadges();
+}
+
+async function jobAction(jobId, action) {
+  await fetch('/api/job-action', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({job_id: jobId, action})
+  });
+  if (currentView === 'dashboard') {
+    const card = document.getElementById('card-'+jobId);
+    if(card) { card.style.opacity='0'; setTimeout(()=> { card.remove(); loadDashboardData(); }, 150); }
+  } else {
+    if (action === 'skip') {
+      const card = document.getElementById('card-'+jobId);
+      if (card) { card.style.opacity='0'; setTimeout(()=>card.remove(), 150); }
+      document.getElementById('job-count').textContent = parseInt(document.getElementById('job-count').textContent) - 1;
+    } else {
+      applyFilters();
+    }
+  }
+}
+
+}
+
+let currentAppJobId = null;
+
+async function openApplicationEngine(jobId, company, title) {
+  currentAppJobId = jobId;
+  const panel = document.getElementById('app-engine-panel');
+  document.getElementById('app-engine-title').textContent = title;
+  document.getElementById('app-engine-company').textContent = company;
+  
+  panel.classList.remove('translate-x-full');
+  
+  // Load state
+  try {
+    const data = await fetch(`/api/applications/${jobId}`).then(r => r.json());
+    renderAppEngineState(data);
+  } catch(e) {
+    console.error("Failed to load application state", e);
+  }
+}
+
+function closeApplicationEngine() {
+  document.getElementById('app-engine-panel').classList.add('translate-x-full');
+  currentAppJobId = null;
+}
+
+function renderAppEngineState(app) {
+  const steps = ['eligibility', 'resume', 'referral', 'cover_letter', 'followup'];
+  steps.forEach(step => {
+    const status = app[`${step}_status`];
+    const data = app[`${step}_data`] ? JSON.parse(app[`${step}_data`]) : null;
+    
+    const iconEl = document.getElementById(`step-icon-${step}`);
+    const btnEl = document.getElementById(`step-btn-${step}`);
+    const contentEl = document.getElementById(`step-content-${step}`);
+    
+    // Reset state
+    btnEl.disabled = false;
+    btnEl.innerHTML = status === 2 ? 'Regenerate' : (status === 1 ? 'Running...' : 'Run');
+    
+    if (status === 0) {
+      iconEl.innerHTML = '<div class="w-3.5 h-3.5 rounded-full border border-[#7D7D7D]"></div>';
+      contentEl.classList.add('hidden');
+    } else if (status === 1) {
+      iconEl.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 text-blue-400 animate-spin"></i>';
+      btnEl.disabled = true;
+    } else if (status === 2) {
+      iconEl.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-green-500"></i>';
+      contentEl.classList.remove('hidden');
+      renderStepContent(step, data, contentEl);
+    }
+  });
+  lucide.createIcons();
+}
+
+function renderStepContent(step, data, container) {
+  if (!data) return;
+  if (step === 'eligibility') {
+    container.innerHTML = `
+      <div class="text-[12px] text-[#B8B8B8] mb-2"><strong class="text-white">Match: ${data.match_score}%</strong> &middot; ${data.recommendation}</div>
+      ${data.missing_skills?.length ? `<div class="text-[11px] text-[#7D7D7D] mt-1">Missing: ${data.missing_skills.join(', ')}</div>` : ''}
+    `;
+  } else if (step === 'resume') {
+    container.innerHTML = `
+      <div class="text-[12px] text-[#B8B8B8] space-y-2">
+        <p><strong>Summary:</strong> ${data.tailored_summary}</p>
+        <ul class="list-disc pl-4 space-y-1">
+          ${data.bullet_points.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  } else if (step === 'referral') {
+    container.innerHTML = `
+      <div class="text-[12px] text-[#B8B8B8] space-y-3">
+        <div><strong>LinkedIn:</strong><br/>${data.linkedin_msg}</div>
+        <div><strong>Email:</strong><br/>${data.email_msg}</div>
+      </div>
+    `;
+  } else if (step === 'cover_letter') {
+    container.innerHTML = `
+      <div class="text-[12px] text-[#B8B8B8] p-2 bg-[#111111] rounded border border-white/[0.04]">
+        ${data.cover_letter.replace(/\n/g, '<br/>')}
+      </div>
+    `;
+  } else if (step === 'followup') {
+    container.innerHTML = `
+      <div class="text-[12px] text-[#B8B8B8] space-y-2">
+        <p><strong>Day 3:</strong> ${data.day_3}</p>
+        <p><strong>Day 7:</strong> ${data.day_7}</p>
+      </div>
+    `;
+  }
+}
+
+async function runApplicationStep(step) {
+  if (!currentAppJobId) return;
+  
+  const btnEl = document.getElementById(`step-btn-${step}`);
+  const iconEl = document.getElementById(`step-icon-${step}`);
+  btnEl.disabled = true;
+  btnEl.innerHTML = 'Running...';
+  iconEl.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 text-blue-400 animate-spin"></i>';
+  lucide.createIcons();
+  
+  try {
+    await fetch(`/api/applications/${currentAppJobId}/step/${step}`, { method: 'POST' });
+    const data = await fetch(`/api/applications/${currentAppJobId}`).then(r => r.json());
+    renderAppEngineState(data);
+  } catch(e) {
+    console.error(e);
+    btnEl.disabled = false;
+    btnEl.innerHTML = 'Failed (Retry)';
+    iconEl.innerHTML = '<div class="w-3.5 h-3.5 rounded-full border border-red-500"></div>';
+  }
+}
+
+async function triggerScrape() {
+  const btn = document.getElementById('btn-scrape');
+  btn.innerHTML = '<i data-lucide="zap" class="w-3.5 h-3.5"></i> Scrape'; 
+  btn.disabled = true;
+  await fetch('/api/scrape?hours_old=168', {method:'POST'});
+  startPolling('/api/scrape-progress', 'Scraping', btn);
+}
+
+async function triggerScore() {
+  const btn = document.getElementById('btn-score');
+  btn.innerHTML = '<i data-lucide="target" class="w-3.5 h-3.5"></i> Score'; 
+  btn.disabled = true;
+  await fetch('/api/score?batch_size=200', {method:'POST'});
+  startPolling('/api/score-progress', 'Scoring', btn);
+}
+
+let activePoll = null;
+function startPolling(url, label, btnElement) {
+  if (activePoll) clearInterval(activePoll);
+  const wrap = document.getElementById('top-progress');
+  const text = document.getElementById('top-progress-text');
+  const bar = document.getElementById('top-progress-bar');
+  wrap.classList.remove('hidden');
+  
+  activePoll = setInterval(async () => {
+    try {
+      const d = await fetch(url).then(r=>r.json());
+      if (d.status === 'idle' || d.current_job === 'Idle' || d.remaining === 0) {
+        clearInterval(activePoll);
+        wrap.classList.add('hidden');
+        btnElement.disabled = false;
+        updateBadges();
+        if(currentView === 'jobs') applyFilters();
+        else loadDashboardData();
+      } else {
+        let pct = 0;
+        if (d.total_combos) pct = Math.round((d.completed_combos / d.total_combos) * 100);
+        else if (d.percent) pct = d.percent;
+        
+        bar.style.width = pct + '%';
+        text.textContent = `${label}... ${pct}%`;
+      }
+    } catch(e) {}
+  }, 2000);
+}
+
+async function updateBadges() {
+  try {
+    const s = await fetch('/api/stats').then(r=>r.json());
+    document.getElementById('stat-ready').textContent = s.ready_to_apply || 0;
+    
+    const badgeReady = document.getElementById('badge-ready');
+    if (s.ready_to_apply > 0) {
+      badgeReady.textContent = s.ready_to_apply;
+      badgeReady.classList.remove('hidden');
+    } else {
+      badgeReady.classList.add('hidden');
+    }
+    
+    const m = await fetch('/api/morning-brief').then(r=>r.json());
+    document.getElementById('mb-scanned').textContent = m.scanned || 0;
+    document.getElementById('stat-active').textContent = m.followups || 0;
+    
+    // Referral Stats Update
+    const refAvail = document.getElementById('ref-avail');
+    if (refAvail) refAvail.textContent = m.refs_available || 0;
+    const refTailor = document.getElementById('ref-tailor');
+    if (refTailor) refTailor.textContent = m.refs_tailor || 0;
+    const refReqs = document.getElementById('ref-reqs');
+    if (refReqs) refReqs.textContent = m.refs_requests || 0;
+    const refApplied = document.getElementById('ref-applied');
+    if (refApplied) refApplied.textContent = m.refs_applied || 0;
+    
+    if (m.followups > 0) document.getElementById('badge-followups').classList.remove('hidden');
+    else document.getElementById('badge-followups').classList.add('hidden');
+  } catch(e) {}
+}
+
+let chatHistory = [];
+function toggleChat() {
+  const win = document.getElementById('career-gpt');
+  win.classList.toggle('hidden-chat');
+  if(!win.classList.contains('hidden-chat')) document.getElementById('chat-input').focus();
+}
+
+async function sendChatMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  
+  const container = document.getElementById('chat-messages');
+  container.innerHTML += `
+    <div class="flex gap-3 justify-end">
+      <div class="bg-[#202020] border border-white/[0.04] rounded-lg p-3 text-[13px] text-white max-w-[85%]">${msg}</div>
+    </div>`;
+  
+  const typingId = 'typing-' + Date.now();
+  container.innerHTML += `
+    <div id="${typingId}" class="flex gap-3">
+      <div class="w-6 h-6 rounded bg-[#202020] border border-white/[0.06] flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-3.5 h-3.5 text-[#B8B8B8]"></i></div>
+      <div class="bg-[#111111] border border-white/[0.04] rounded-lg p-3 text-[#7D7D7D] flex items-center gap-1">
+        <span class="animate-bounce">●</span><span class="animate-bounce" style="animation-delay:0.1s">●</span><span class="animate-bounce" style="animation-delay:0.2s">●</span>
+      </div>
+    </div>`;
+  lucide.createIcons();
+  container.scrollTop = container.scrollHeight;
+  chatHistory.push({role: "user", content: msg});
+  
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: msg, history: chatHistory.slice(-10)})
+    }).then(r => r.json());
+    document.getElementById(typingId).remove();
+    chatHistory.push({role: "assistant", content: res.reply});
+    
+    container.innerHTML += `
+      <div class="flex gap-3">
+        <div class="w-6 h-6 rounded bg-[#202020] border border-white/[0.06] flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-3.5 h-3.5 text-white"></i></div>
+        <div class="bg-[#111111] border border-white/[0.04] rounded-lg p-3 text-[13px] text-[#B8B8B8] leading-relaxed max-w-[85%]">${res.reply.replace(/\n/g, '<br>')}</div>
+      </div>`;
+    lucide.createIcons();
+  } catch(e) {
+    document.getElementById(typingId).remove();
+  }
+  container.scrollTop = container.scrollHeight;
+}
+
+function init() {
+  syncCheckboxes();
+  switchView('dashboard');
+  
+  setInterval(updateBadges, 30000);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+<!-- Application Engine Slide-over -->
+<div id="app-engine-panel" class="fixed top-0 right-0 h-full w-[450px] bg-[#080808] border-l border-white/[0.06] transform translate-x-full transition-transform duration-300 z-50 flex flex-col shadow-2xl">
+  <div class="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between shrink-0">
+    <div>
+      <h2 id="app-engine-title" class="text-[15px] font-semibold text-white leading-tight">Job Title</h2>
+      <p id="app-engine-company" class="text-[13px] text-[#7D7D7D] mt-0.5">Company Name</p>
+    </div>
+    <button onclick="closeApplicationEngine()" class="text-[#7D7D7D] hover:text-white p-1 transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  
+  <div class="flex-1 overflow-y-auto p-5 space-y-4">
+    <!-- Eligibility Step -->
+    <div class="bg-[#111111] border border-white/[0.04] rounded-lg overflow-hidden">
+      <div class="flex items-center justify-between p-3 border-b border-transparent">
+        <div class="flex items-center gap-3">
+          <span id="step-icon-eligibility"><div class="w-3.5 h-3.5 rounded-full border border-[#7D7D7D]"></div></span>
+          <span class="text-[13px] font-medium text-[#B8B8B8] capitalize">Eligibility</span>
+        </div>
+        <button id="step-btn-eligibility" onclick="runApplicationStep('eligibility')" class="btn btn-secondary text-[11px] px-2.5 py-1">Run</button>
+      </div>
+      <div id="step-content-eligibility" class="px-3 pb-3 hidden"></div>
+    </div>
+    
+    <!-- Resume Step -->
+    <div class="bg-[#111111] border border-white/[0.04] rounded-lg overflow-hidden">
+      <div class="flex items-center justify-between p-3 border-b border-transparent">
+        <div class="flex items-center gap-3">
+          <span id="step-icon-resume"><div class="w-3.5 h-3.5 rounded-full border border-[#7D7D7D]"></div></span>
+          <span class="text-[13px] font-medium text-[#B8B8B8] capitalize">Resume</span>
+        </div>
+        <button id="step-btn-resume" onclick="runApplicationStep('resume')" class="btn btn-secondary text-[11px] px-2.5 py-1">Run</button>
+      </div>
+      <div id="step-content-resume" class="px-3 pb-3 hidden"></div>
+    </div>
+
+    <!-- Referral Step -->
+    <div class="bg-[#111111] border border-white/[0.04] rounded-lg overflow-hidden">
+      <div class="flex items-center justify-between p-3 border-b border-transparent">
+        <div class="flex items-center gap-3">
+          <span id="step-icon-referral"><div class="w-3.5 h-3.5 rounded-full border border-[#7D7D7D]"></div></span>
+          <span class="text-[13px] font-medium text-[#B8B8B8] capitalize">Referral</span>
+        </div>
+        <button id="step-btn-referral" onclick="runApplicationStep('referral')" class="btn btn-secondary text-[11px] px-2.5 py-1">Run</button>
+      </div>
+      <div id="step-content-referral" class="px-3 pb-3 hidden"></div>
+    </div>
+
+    <!-- Cover Letter Step -->
+    <div class="bg-[#111111] border border-white/[0.04] rounded-lg overflow-hidden">
+      <div class="flex items-center justify-between p-3 border-b border-transparent">
+        <div class="flex items-center gap-3">
+          <span id="step-icon-cover_letter"><div class="w-3.5 h-3.5 rounded-full border border-[#7D7D7D]"></div></span>
+          <span class="text-[13px] font-medium text-[#B8B8B8] capitalize">Cover Letter</span>
+        </div>
+        <button id="step-btn-cover_letter" onclick="runApplicationStep('cover_letter')" class="btn btn-secondary text-[11px] px-2.5 py-1">Run</button>
+      </div>
+      <div id="step-content-cover_letter" class="px-3 pb-3 hidden"></div>
+    </div>
+
+    <!-- Followup Step -->
+    <div class="bg-[#111111] border border-white/[0.04] rounded-lg overflow-hidden">
+      <div class="flex items-center justify-between p-3 border-b border-transparent">
+        <div class="flex items-center gap-3">
+          <span id="step-icon-followup"><div class="w-3.5 h-3.5 rounded-full border border-[#7D7D7D]"></div></span>
+          <span class="text-[13px] font-medium text-[#B8B8B8] capitalize">Followup</span>
+        </div>
+        <button id="step-btn-followup" onclick="runApplicationStep('followup')" class="btn btn-secondary text-[11px] px-2.5 py-1">Run</button>
+      </div>
+      <div id="step-content-followup" class="px-3 pb-3 hidden"></div>
+    </div>
+    
+    <div class="pt-4 border-t border-white/[0.06] flex gap-2">
+      <button onclick="jobAction(currentAppJobId, 'applied'); closeApplicationEngine();" class="btn btn-primary w-full py-2">Mark as Applied</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

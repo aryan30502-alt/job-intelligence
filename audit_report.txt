@@ -1,0 +1,785 @@
+======================================================================
+CAREER OS — VALIDATION AUDIT REPORT
+Total jobs in DB: 77
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+#001  AI Engineer
+      Company    : Zero100
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#002  ML Software Engineer
+      Company    : W3Global
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#003  Python AI Engineer
+      Company    : Rose International
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#004  Data scientists
+      Company    : JobsInMass.com
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#005  Artificial Intelligence Engineer
+      Company    : Experis UK
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#006  AI/ML Engineer
+      Company    : Ello
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#007  Python AI Engineer
+      Company    : CoreTek Labs
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#008  Software Engineer, AI Platform
+      Company    : Notion
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#009  Software Engineer, AI Platform
+      Company    : Notion
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#010  (Jr.) Machine Learning (ML) Developer
+      Company    : JobsInMass.com
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#011  Artificial Intelligence Engineer
+      Company    : Harrington Starr
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#012  Artificial Intelligence Engineer
+      Company    : RevTech
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#013  AI Engineer
+      Company    : Scrumconnect Consulting
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#014  ML Engineer
+      Company    : Scoutit
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#015  Software Engineer, AI/ML
+      Company    : Google
+      Source     : linkedin  |  Posted: 2026-07-12T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#016  Artificial Intelligence Engineer
+      Company    : Brillio
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#017  Junior Data Scientist
+      Company    : Bandhan Technologies
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#018  Python ML Engineer
+      Company    : Infosys
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#019  AI Developer
+      Company    : Quest Global
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#020  Agentic AI Engineer
+      Company    : Infosys
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#021  AI/ML Engineer
+      Company    : EXL
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#022  Data Scientist I
+      Company    : Honeywell Technologies
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#023  Data Scientist
+      Company    : Kotak Mahindra Bank
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#024  AI/ML Engineer
+      Company    : Intellicore Consulting Group
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#025  Data Scientist/Machine Learning Consultant
+      Company    : Infosys
+      Source     : linkedin  |  Posted: 2026-07-18T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#026  AI ML Engineer
+      Company    : Infosys
+      Source     : linkedin  |  Posted: 2026-07-18T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#027  ML Engineer
+      Company    : Scoutit
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#028  ML Engineer
+      Company    : Scoutit
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#029  ML Engineer
+      Company    : Scoutit
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#030  ML Engineer
+      Company    : Scoutit
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#031  AI Engineer (Chennai)
+      Company    : OneMagnify
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#032  AI / ML Engineer
+      Company    : TerraQuery-AI
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#033  Generative AI Engineer
+      Company    : BharatGen
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#034  AI Engineer
+      Company    : GoML
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#035  AI/ML Engineer
+      Company    : Mindfire Solutions
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#036  AI / ML Engineer
+      Company    : Guava Trees Softech Private Limited
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#037  AI / ML Engineer
+      Company    : Accenture in India
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#038  AIML Engineer
+      Company    : Virtusa
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : junior AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#039  Entry-level Machine Learning Engineer
+      Company    : TNO
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#040  Data Scientist | Talent Program
+      Company    : Mploy Associates
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#041  Junior Analytics Engineer
+      Company    : fatsecret
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#042  AI/ML Engineer
+      Company    : CleanSlate Technology Group
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#043  Artificial Intelligence (AI) Engineer
+      Company    : Milliman Benelux
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#044  Junior AI Engineer
+      Company    : Emonics LLC
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#045  Artificial Intelligence (AI) Engineer
+      Company    : Milliman
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#046  AI Engineer, Entry Level
+      Company    : Jobright.ai
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#047  Machine Learning Engineer - Early Career (Canada)
+      Company    : Jobright.ai
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#048  Junior AI Automation Developer
+      Company    : Alpine Business Consulting
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#049  Data Scientists
+      Company    : Education Directory
+      Source     : linkedin  |  Posted: 2026-07-12T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#050  Graduate AI Solutions Developer
+      Company    : Oxbury Bank Plc
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#051  Artificial Intelligence Engineer
+      Company    : RK Infotech LLC
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#052  Entry-Level Python / AI Engineer [32869]
+      Company    : Stealth Startup
+      Source     : linkedin  |  Posted: 2026-07-14T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#053  Junior AI Engineer
+      Company    : Amia.ai
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#054  Applied Machine Learning Engineer (All Levels)
+      Company    : Allstate
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#055  Artificial Intelligence Engineer
+      Company    : Emonics LLC
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#056  Entry-Level AI/ML Engineer
+      Company    : Matricstek Inc.
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#057  Junior AI Automation Developer
+      Company    : Pixel Systems
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#058  Data Scientist (Entry-Level)
+      Company    : Procter & Gamble
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#059  Junior AI Automation Developer
+      Company    : Olive Tree Consulting Group
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#060  Machine Learning Engineer
+      Company    : Data Eminence
+      Source     : linkedin  |  Posted: 2026-07-12T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#061  Software Engineer I/II (AI Platform)
+      Company    : Circles
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#062  Artificial Intelligence Engineer
+      Company    : Publicis Production
+      Source     : linkedin  |  Posted: 2026-07-13T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#063  Associate AI/ML Engineer
+      Company    : Optum India
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#064  Associate Engineer - AI / ML [T500-26256]
+      Company    : Albertsons Companies India
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#065  AI/ML Computational Science Associate
+      Company    : Accenture in India
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#066  AI Engineer
+      Company    : Kuku
+      Source     : linkedin  |  Posted: 2026-07-15T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#067  AI Developer
+      Company    : MSI Services Pvt Ltd
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#068  AI/ML Engineer
+      Company    : Strategic Ventures-in
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#069  Generative AI Engineer
+      Company    : Strategic Ventures-in
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#070  AI/ML Engineer (Data Engineering + AI Focus)
+      Company    : A.P. Moller - Maersk
+      Source     : linkedin  |  Posted: N/A
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#071  AI Engineer- Bangalore
+      Company    : Innova ESI
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#072  AI/ML Engineer
+      Company    : Hitachi Energy
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#073  Cloud AI Engineer
+      Company    : Analog Devices
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#074  Cloud AI Engineer
+      Company    : Analog Devices
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#075  Analyst - Data Scientist Machine Learning
+      Company    : United Airlines India Knowledge Center
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#076  AI Engineer
+      Company    : CME Group
+      Source     : linkedin  |  Posted: 2026-07-16T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+──────────────────────────────────────────────────────────────────────
+#077  Junior AI Engineer
+      Company    : Sarvotam Solutions
+      Source     : linkedin  |  Posted: 2026-07-17T00:00:00
+      Search KW  : entry level AI engineer
+      Exp found  : None found
+      Edu found  : None found
+      Verdict    : ✅ ELIGIBLE
+      Reason     : Passed all filters
+
+======================================================================
+METRICS SUMMARY
+======================================================================
+  Jobs in DB              : 77
+  Eligible (fresher-safe) : 77
+  Issues flagged          : 0
+  Pass rate               : 100.0%
+  95% Target achieved     : YES ✅
+
+✅ ZERO FAILURES — All stored jobs passed the audit.
